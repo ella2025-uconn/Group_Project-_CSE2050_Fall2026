@@ -64,3 +64,4 @@ class HashMapping:
 
         # Update self._L to point to the new list
         self.list = new_li
+        self.size = new_buckets

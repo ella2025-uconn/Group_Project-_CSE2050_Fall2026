@@ -81,7 +81,6 @@ def insertion_sort(products):
       j -= 1
   return products
 
-
 def merge(A , B , products):
   i = 0
   j = 0
@@ -106,31 +105,55 @@ def merge_sort(products):
     # Conquer
     A = merge_sort(A)
     B = merge_sort(B)
-
     # Combine
-    return merge(A, B,products)
+    merge(A, B,products)
+
 def partition(products , i, j):
     pivot = j -1
     j = pivot -1
     while i < j :
         while products[i] < products[pivot]:
             i = i + 1
-        while i < j and products[j] >= L[pivot]:
+        while i < j and products[j] >= products[pivot]:
             j = j - 1
         if i < j:
             products[i], products[j] = products[j], products[i]
-        #Swap pivot and i
     if products[i]>= products[pivot]:
-        L[pivot], L[i] = L[i], L[pivot]
+        products[pivot], products[i] = products[i], products[pivot]
         pivot = i
     return pivot
 
 def quick_sort(products):
-  pass
+    left, right = 0, len(products)
+    if right - left <= 1:
+      return products
+    
 
-def quick_select(products):
-  pass
+    pivot = partition(products, left, right)
+
+    quick_sort(products, left, pivot)
+    quick_sort(products, pivot + 1, right)
+
+  
+def quick_select(products, k):
+  if k < 1 or k > len(products):
+    return None
+  left, right = 0, len(products)
+  pivot = partition(products, left, right)
+
+  if k == (pivot + 1):
+    return products[pivot]
+  elif k <= pivot:
+    return quick_select(products[left:pivot], k)
+  else:
+    return quick_select(products[pivot+ 1: right], k)
+
+  []
+
+
+
+  
 
 
 if __name__ == "__main__":
-
+  pass
