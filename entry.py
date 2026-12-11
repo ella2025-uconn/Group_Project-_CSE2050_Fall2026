@@ -28,7 +28,8 @@ class HashMapping:
         self._len += 1
 
         if self._len/self.size >= .75:
-            self._rehash(self.size ** 2)
+            self.size *= 2
+            self._rehash(self.size)
 
 
     def __contains__(self, key):
@@ -64,4 +65,4 @@ class HashMapping:
 
         # Update self._L to point to the new list
         self.list = new_li
-        self.size = new_buckets
+        
