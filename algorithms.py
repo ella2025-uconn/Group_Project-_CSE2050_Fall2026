@@ -1,6 +1,5 @@
 from product import Product
-from store import Store 
- #- commenting out bc it gives an error when running unittest. Uncomment out if you want to test algorithms or test algorithms in the store.py file 
+#from store import Store - commenting out bc it gives an error when running unittest. Uncomment out if you want to test algorithms or test algorithms in the store.py file 
 def fewest_coins(coins , amount, coin_cache = None ):
   '''Calculates the minimum number of coins needed to make change for inputted amount'''
   min = float("inf")
@@ -131,9 +130,7 @@ def quick_sort(products):
     pivot = partition(products, left, right)
 
     quick_sort(products, left, pivot)
-    quick_sort(products, pivot + 1, right)
-
-  
+    quick_sort(products, pivot + 1, right) 
 def quick_select(products, k):
   if k < 1 or k > len(products):
     return None
@@ -148,7 +145,6 @@ def quick_select(products, k):
     return quick_select(products[pivot+ 1: right], k)
 
   []
-
 
 
 if __name__ == "__main__":

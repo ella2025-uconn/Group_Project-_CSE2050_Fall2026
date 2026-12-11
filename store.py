@@ -3,7 +3,7 @@ from stack import Stack
 from order_queue import OrderQueue
 from customer import Customer
 from product import Product
-#import algorithms
+import algorithms
 
 
 
