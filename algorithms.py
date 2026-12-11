@@ -112,13 +112,13 @@ def partition(products , i, j):
     pivot = j -1
     j = pivot -1
     while i < j :
-        while products[i] < products[pivot]:
+        while products[i].get_id() < products[pivot].get_id():
             i = i + 1
-        while i < j and products[j] >= products[pivot]:
+        while i < j and products[j].get_id() >= products[pivot].get_id():
             j = j - 1
         if i < j:
             products[i], products[j] = products[j], products[i]
-    if products[i]>= products[pivot]:
+    if products[i].get_id() >= products[pivot].get_id():
         products[pivot], products[i] = products[i], products[pivot]
         pivot = i
     return pivot
