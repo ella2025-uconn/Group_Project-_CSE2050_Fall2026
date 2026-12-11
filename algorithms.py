@@ -25,7 +25,6 @@ def fewest_coins(coins , amount, coin_cache = None ):
     return -1
   return min
 
-
 def selection_sort(products):
   """this algorthim compares the product ids to find the largest and moves it to the end and repeats moving the next largest to the next spot """
   length = len(products)
@@ -150,9 +149,6 @@ def quick_select(products, k):
 
   []
 
-
-
-  
 
 
 if __name__ == "__main__":
