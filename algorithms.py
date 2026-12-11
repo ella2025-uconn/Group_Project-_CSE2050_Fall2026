@@ -109,6 +109,21 @@ def merge_sort(products):
 
     # Combine
     return merge(A, B,products)
+def partition(products , i, j):
+    pivot = j -1
+    j = pivot -1
+    while i < j :
+        while products[i] < products[pivot]:
+            i = i + 1
+        while i < j and products[j] >= L[pivot]:
+            j = j - 1
+        if i < j:
+            products[i], products[j] = products[j], products[i]
+        #Swap pivot and i
+    if products[i]>= products[pivot]:
+        L[pivot], L[i] = L[i], L[pivot]
+        pivot = i
+    return pivot
 
 def quick_sort(products):
   pass
@@ -117,22 +132,5 @@ def quick_select(products):
   pass
 
 
-
-
-
-
-
-
 if __name__ == "__main__":
-  store = Store()
-  mouse = Product("P300", "Mouse", 29.99)
-  keyboard = Product("P100", "Keyboard", 59.99)
-  headphones = Product("P200", "Headphones", 39.99)
-  store.add_product(mouse)
-  store.add_product(keyboard)
-  store.add_product(headphones)
-  store.merge_sort_products()
-  print([p.get_id() for p in store.products]) 
-  
-
 
