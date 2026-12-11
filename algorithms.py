@@ -90,6 +90,7 @@ def merge(A , B , products):
         products[i+j] = B[j]
         j += 1
   products[i+j:] = A[i:] + B[j:]
+  return products
       
 def merge_sort(products):
     if len(products) < 2:
@@ -104,7 +105,7 @@ def merge_sort(products):
     A = merge_sort(A)
     B = merge_sort(B)
     # Combine
-    merge(A, B,products)
+    merge(A, B , products)
 
 def partition(products , i, j):
     pivot = j -1
