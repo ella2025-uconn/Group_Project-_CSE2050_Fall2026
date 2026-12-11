@@ -65,4 +65,13 @@ class HashMapping:
 
         # Update self._L to point to the new list
         self.list = new_li
-        
+
+if __name__ == "__main__":
+    h = HashMapping(2)
+    h.put("A", 10)
+    h.put("B", 20)
+
+    print(len(h))
+    print(h.size)
+    print(h.get("A"))
+    print(h.get("B"))
