@@ -3,6 +3,7 @@ from stack import Stack
 from order_queue import OrderQueue
 from customer import Customer
 from product import Product
+from entry import HashMapping
 import algorithms
 
 
@@ -20,6 +21,7 @@ class Store:
         self.order_queue = OrderQueue()  # Initialize an empty order queue
         self.order_counter = len(self.orders)  # Initialize order counter based on existing orders
         self.coin_cache = {} # Initializes a coin change history for calculate change
+        self.inventory = HashMapping() # Initalizes an empty Hashmap to store products and their ids
 
 
     def add_product(self, product):
@@ -29,16 +31,14 @@ class Store:
                 return False
 
         self.products.append(product)
+        self.inventory.put(product.get_id(), product) # adds product to inventory(Hash Map)
         return True
 
     
     def find_product(self, product_id):
-        """Returns the product by the product id"""
-        for item in self.products:
-            if item.get_id() == product_id: #Will only return product if the product id is in the store
-                return item
+        """Uses hashmap to find the product by the product id"""
+        return None if self.inventory.get(product_id) is KeyError else self.inventory.get(product_id)
 
-        return None
 
     def add_customer(self, customer):
         """Adds a new customer to the Store's customer list"""
@@ -126,13 +126,17 @@ class Store:
             return None
         else: 
             return self.products[ind]
-            
+    def merge_sort_products(self):
+        """Uses merge sort algorithm to sort products""" 
+        algorithms.merge_sort(self.products)
+    def quick_sort_products(self):
+        """Uses quick sort algorithm to sort products""" 
+        algorithms.quick_sort(self.products)
+    def quick_select_product(self, k):
+        """"Uses the quick select algorithm to look for and return the kth smallest value """
+        return algorithms.quick_select(self.products, k)
     
 
-
-
-
-#Testing
 
 if __name__ == "__main__":
     pass
