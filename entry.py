@@ -67,11 +67,27 @@ class HashMapping:
         self.list = new_li
 
 if __name__ == "__main__":
-    h = HashMapping(2)
-    h.put("A", 10)
-    h.put("B", 20)
+    mapping = HashMapping(size=3)
+    mapping.put("P100", "Keyboard")
+    mapping.put("P200", "Headphones")
+    print(mapping.get("P100")) # Output: Keyboard
+    print("P200" in mapping) # Output: True
+    print(len(mapping)) # Output: 2
+    mapping.put("P100", "Wireless Keyboard")
+    print(mapping.get("P100")) # Output: Wireless Keyboard
+    try:
+        mapping.get("P999")
+    except KeyError:
+        print("KeyError")
 
-    print(len(h))
-    print(h.size)
-    print(h.get("A"))
-    print(h.get("B"))
+    mapping = HashMapping(size=3)
+    mapping.put("A", 10)
+    mapping.put("D", 20)
+    print(mapping.get("A")) # Output: 10
+    print(mapping.get("D")) # Output: 20
+    print(len(mapping)) # Output: 2
+    # Adding more entries may trigger rehashing.
+    mapping.put("G", 30)
+    mapping.put("J", 40)
+    print(mapping.get("A")) # Output: 10
+    print(mapping.get("J")) # Output: 40

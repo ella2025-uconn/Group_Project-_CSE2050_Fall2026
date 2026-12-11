@@ -37,7 +37,10 @@ class Store:
     
     def find_product(self, product_id):
         """Uses hashmap to find the product by the product id"""
-        return None if self.inventory.get(product_id) is KeyError else self.inventory.get(product_id)
+        try:
+            return self.inventory.get(product_id)
+        except:
+            return None
 
 
     def add_customer(self, customer):
@@ -149,4 +152,11 @@ if __name__ == "__main__":
     store.merge_sort_products()
     print([p.get_id() for p in store.products]) # Output: ['P100', 'P200', 'P300']
     print(store.quick_select_product(1).get_id()) # Output: P200
+    store = Store()
+    mouse = Product("P300", "Mouse", 29.99)
+    keyboard = Product("P100", "Keyboard", 59.99)
+    store.add_product(mouse)
+    store.add_product(keyboard)
+    print(store.find_product("P100").get_name()) # Output: Keyboard
+    print(store.find_product("P999")) # Output: None
     
