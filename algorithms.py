@@ -1,6 +1,6 @@
 from product import Product
-from store import Store  #- commenting out bc it gives an error when running unittest. Uncomment out if you want to test algorithms or test algorithms in the store.py file 
-#import store
+from store import Store 
+ #- commenting out bc it gives an error when running unittest. Uncomment out if you want to test algorithms or test algorithms in the store.py file 
 def fewest_coins(coins , amount, coin_cache = None ):
   '''Calculates the minimum number of coins needed to make change for inputted amount'''
   min = float("inf")
