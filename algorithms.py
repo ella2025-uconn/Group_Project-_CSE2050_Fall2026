@@ -52,9 +52,6 @@ def binary_search(products, product_id):
       
   
       
-
-
-
   
 def recursive_total_price(products):
   """Calculates the total price of products in a list, recursively"""
@@ -85,6 +82,10 @@ def insertion_sort(products):
 
 
 
+
+
+
 if __name__ == "__main__":
   coins = [1,5,10,25]
   print(fewest_coins(coins,12))
+
