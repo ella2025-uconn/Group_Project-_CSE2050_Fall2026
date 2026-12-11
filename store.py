@@ -8,6 +8,7 @@ import algorithms
 
 
 class Store:
+    
     """A store class with customers and products. You can add and find both customers and products"""
 
     def __init__(self):
