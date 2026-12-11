@@ -1,6 +1,6 @@
 from product import Product
-#from store import Store - commenting out bc it gives an error when running unittest. Uncomment out if you want to test algorithms or test algorithms in the store.py file 
-import store
+from store import Store  #- commenting out bc it gives an error when running unittest. Uncomment out if you want to test algorithms or test algorithms in the store.py file 
+#import store
 def fewest_coins(coins , amount, coin_cache = None ):
   '''Calculates the minimum number of coins needed to make change for inputted amount'''
   min = float("inf")
@@ -55,9 +55,6 @@ def binary_search(products, product_id):
   else:
     return binary_search(products[mid + 1 : high], product_id)
       
-  
-      
-  
 def recursive_total_price(products):
   """Calculates the total price of products in a list, recursively"""
   if len(products) == 0:
@@ -85,12 +82,57 @@ def insertion_sort(products):
   return products
 
 
+def merge(A , B , products):
+  i = 0
+  j = 0
+  while i < len(A) and j < len(B):
+    if A[i].get_id() <= B[j].get_id():
+        products[i+j] = A[i]
+        i += 1
+    else:
+        products[i+j] = B[j]
+        j += 1
+  products[i+j:] = A[i:] + B[j:]
+      
+def merge_sort(products):
+    if len(products) < 2:
+        return products 
+
+    # Divide
+    mid = len(products) // 2
+    A = products[:mid]
+    B = products[mid:]
+
+    # Conquer
+    A = merge_sort(A)
+    B = merge_sort(B)
+
+    # Combine
+    return merge(A, B,products)
+
+def quick_sort(products):
+  pass
+
+def quick_select(products):
+  pass
+
+
+
 
 
 
 
 
 if __name__ == "__main__":
-  coins = [1,5,10,25]
-  print(fewest_coins(coins,12))
+  store = Store()
+  mouse = Product("P300", "Mouse", 29.99)
+  keyboard = Product("P100", "Keyboard", 59.99)
+  headphones = Product("P200", "Headphones", 39.99)
+  store.add_product(mouse)
+  store.add_product(keyboard)
+  store.add_product(headphones)
+  store.merge_sort_products()
+  print([p.get_id() for p in store.products]) 
+  
+
 
