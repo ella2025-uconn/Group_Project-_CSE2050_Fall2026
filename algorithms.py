@@ -111,24 +111,26 @@ def merge_sort(products):
 def partition(products , i, j):
     pivot = j -1
     j = pivot -1
+
     while i < j :
-        while products[i].get_id() < products[pivot].get_id():
-            i = i + 1
+        while i < j and products[i].get_id() < products[pivot].get_id():
+            i += 1
         while i < j and products[j].get_id() >= products[pivot].get_id():
-            j = j - 1
+            j -= 1
         if i < j:
             products[i], products[j] = products[j], products[i]
-    if products[i].get_id() >= products[pivot].get_id():
-        products[pivot], products[i] = products[i], products[pivot]
-        pivot = i
+    if products[i].get_id() < products[pivot].get_id():
+        i += 1
+    products[pivot], products[i] = products[i], products[pivot]
+    pivot = i
     return pivot
+    
 
 def quick_sort(products):
     left, right = 0, len(products)
     if right - left <= 1:
       return products
     
-
     pivot = partition(products, left, right)
 
     quick_sort(products, left, pivot)
@@ -140,14 +142,14 @@ def quick_select(products, k):
   pivot = partition(products, left, right)
 
   if k == (pivot + 1):
-    return products[pivot + 1]
+    return products[pivot]
   elif k <= pivot:
     return quick_select(products[left:pivot], k)
   else:
-    return quick_select(products[pivot+ 1: right], k)
+    return quick_select(products[pivot+ 1: right], k - (pivot + 1))
 
-  []
+
 
 
 if __name__ == "__main__":
-  pass
+    pass

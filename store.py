@@ -149,3 +149,4 @@ if __name__ == "__main__":
     store.merge_sort_products()
     print([p.get_id() for p in store.products]) # Output: ['P100', 'P200', 'P300']
     print(store.quick_select_product(1).get_id()) # Output: P200
+    
