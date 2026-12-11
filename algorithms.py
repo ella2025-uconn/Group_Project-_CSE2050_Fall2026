@@ -140,7 +140,7 @@ def quick_select(products, k):
   pivot = partition(products, left, right)
 
   if k == (pivot + 1):
-    return products[pivot]
+    return products[pivot + 1]
   elif k <= pivot:
     return quick_select(products[left:pivot], k)
   else:
