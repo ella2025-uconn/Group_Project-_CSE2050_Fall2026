@@ -3,7 +3,9 @@ from stack import Stack
 from order_queue import OrderQueue
 from customer import Customer
 from product import Product
-from entry import HashMapping
+from hashmapping import HashMapping
+from bstnode import BSTNode
+from heappriorityqueue import HeapPriorityQueue
 import algorithms
 
 
@@ -13,7 +15,7 @@ class Store:
     """A store class with customers and products. You can add and find both customers and products"""
 
     def __init__(self):
-        """Initializes a store class with an empty list of products and customers"""
+        """Initializes a store class with empty list of products and customers"""
         self.products = []
         self.customers = []
         self.orders = []
@@ -21,8 +23,9 @@ class Store:
         self.order_queue = OrderQueue()  # Initialize an empty order queue
         self.order_counter = len(self.orders)  # Initialize order counter based on existing orders
         self.coin_cache = {} # Initializes a coin change history for calculate change
-        self.inventory = HashMapping() # Initalizes an empty Hashmap to store products and their ids
-
+        self.inventory = HashMapping() # Initializes an empty Hashmap to store products and their ids
+        self.price_bst = BSTNode() # Initializes a Binary Search Tree to store prices and items priced at those keys
+        self.priority_queue = HeapPriorityQueue() # Initalizes a 
 
     def add_product(self, product):
         """Add products to the store's product lists"""
