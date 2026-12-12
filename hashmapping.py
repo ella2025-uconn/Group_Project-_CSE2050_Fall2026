@@ -33,7 +33,7 @@ class HashMapping:
 
         if self._len/self.size >= .75:
             self.size *= 2
-            self._rehash(self.size)
+            self._rehash()
 
 
     def __contains__(self, key):
@@ -58,8 +58,9 @@ class HashMapping:
         
 
 
-    def _rehash(self, new_buckets):
+    def _rehash(self):
         """Rehashes every item from a hash table with number of buckets to one with new_buckets"""
+        new_buckets = self.size
         new_li= [[] for _ in range(new_buckets)]
 
         for bucket in self.list:
