@@ -126,8 +126,8 @@ def partition(products , i, j):
     return pivot
     
 
-def quick_sort(products, left = 0 , right = len(products)):
-    left, right = left, right
+def quick_sort(products, left = 0 , right = 0):
+    left, right = left, right if right != 0 else len(products)
     if right - left <= 1:
       return products
     
