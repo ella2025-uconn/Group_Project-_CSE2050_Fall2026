@@ -10,7 +10,7 @@ class BSTNode:
     def __init__(self,key, value):
         "Intializes the Constructor for Binary Search Tree with a key and empty left and right hand side , and empty list for the values "
         self.key = key
-        if isinstance(value, list) else [value]
+        self.value = list(value) if isinstance(value, list) else [value]
         self.left = None   
         self.right = None  
         self.weight = 1   
