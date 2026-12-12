@@ -188,20 +188,31 @@ class Store:
 
 if __name__ == "__main__":
     store = Store()
-    mouse = Product("P300", "Mouse", 29.99)
-    keyboard = Product("P100", "Keyboard", 59.99)
-    headphones = Product("P200", "Headphones", 39.99)
-    store.add_product(mouse)
-    store.add_product(keyboard)
-    store.add_product(headphones)
-    store.merge_sort_products()
-    print([p.get_id() for p in store.products]) # Output: ['P100', 'P200', 'P300']
-    print(store.quick_select_product(1).get_id()) # Output: P200
-    store = Store()
-    mouse = Product("P300", "Mouse", 29.99)
-    keyboard = Product("P100", "Keyboard", 59.99)
-    store.add_product(mouse)
-    store.add_product(keyboard)
-    print(store.find_product("P100").get_name()) # Output: Keyboard
-    print(store.find_product("P999")) # Output: None
-    
+    store.add_product(Product("P100", "Keyboard", 50.0))
+    store.add_product(Product("P200", "Mouse", 25.0))
+    store.add_product(Product("P300", "Headphones", 80.0))
+    print(store.find_product_at_or_below_price(60).get_id()) # Output: "P100"
+    print(store.find_product_at_or_above_price(60).get_id()) # Output: "P300"
+    pq = HeapPriorityQueue()
+pq.insert("Order A - Standard", 3) # 3 = Standard (lowest)
+pq.insert("Order B - Overnight", 1) # 1 = Overnight (highest)
+pq.insert("Order C - Expedited", 2) # 2 = Expedited
+pq.insert("Order D - Overnight", 1) # 1 = Overnight (highest)
+print(pq.find_min()) # Output: Order B - Overnight
+print(pq.remove_min()) # Output: Order B - Overnight
+print(pq.remove_min()) # Output: Order D - Overnight
+print(pq.remove_min()) # Output: Order C - Expedited
+print(pq.remove_min()) # Output: Order A - Standard
+order1 = store.checkout("C100")
+order2 = store.checkout("C200")
+order3 = store.checkout("C300")
+order4 = store.checkout("C400")
+store.add_priority_order(order1.get_id(), 3) # Standard
+store.add_priority_order(order2.get_id(), 1) # Overnight
+store.add_priority_order(order3.get_id(), 2) # Expedited
+store.add_priority_order(order4.get_id(), 1) # Overnight
+print(store.process_priority_order().get_id()) # Output: order2
+print(store.process_priority_order().get_id()) # Output: order4
+print(store.process_priority_order().get_id()) # Output: order3
+print(store.process_priority_order().get_id()) # Output: order1
+
