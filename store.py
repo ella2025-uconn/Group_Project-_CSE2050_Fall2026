@@ -203,6 +203,15 @@ if __name__ == "__main__":
     print(pq.remove_min()) # Output: Order D - Overnight
     print(pq.remove_min()) # Output: Order C - Expedited
     print(pq.remove_min()) # Output: Order A - Standard
+
+    for customer_id in ["C100", "C200", "C300", "C400"]:
+        customer = Customer(customer_id,"Blank")   
+        store.add_customer(customer)
+        customer.get_cart().add_product(store.find_product("P100")) 
+        customer.get_cart().add_product(store.find_product("P200"))
+        customer.get_cart().add_product(store.find_product("P300"))  
+
+
     order1 = store.checkout("C100")
     order2 = store.checkout("C200")
     order3 = store.checkout("C300")
