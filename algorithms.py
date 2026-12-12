@@ -106,7 +106,7 @@ def merge_sort(products):
     B = merge_sort(B)
     # Combine
     merge(A, B , products)
-    return products
+    
 
 def partition(products , i, j):
     pivot = j -1
