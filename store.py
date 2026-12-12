@@ -24,9 +24,9 @@ class Store:
         self.order_counter = len(self.orders)  # Initialize order counter based on existing orders
         self.coin_cache = {} # Initializes a coin change history for calculate change
         self.inventory = HashMapping() # Initializes an empty Hashmap to store products and their ids
-        self.price_bst = BSTNode() # Initializes a Binary Search Tree to store prices and items priced at those keys
+        self.price_bst = None # Initializes a Binary Search Tree to store prices and items priced at those keys
         self.priority_queue = HeapPriorityQueue() # Initalizes a Priority Queue 
-        self.rush_order_ids = []
+        self.rush_order_ids = set() #used to keep track of priority orders
 
     def add_product(self, product):
         """Add products to the store's product lists"""
@@ -38,7 +38,8 @@ class Store:
         self.inventory.put(product.get_id(), product) # adds product to inventory(Hash Map)
         if self.price_bst is None : # for first price adds a new BST Node
             self.price_bst = BSTNode(product.get_price(), product)
-        self.price_bst.put(product.get_price(), product) #adds price to BST and any products attached to it
+        else:
+            self.price_bst.put(product.get_price(), product) #adds price to BST and any products attached to it
         return True
 
     
@@ -95,10 +96,9 @@ class Store:
             return new_order
 
     def process_next_order(self):
-        """Processes the next order in the queue"""
-        if self.order_queue.is_empty():
-            return None  # No orders to process
-        else:
+        """Processes the next order in the queue
+        *Adjusted to a while loop skip over priority order"""
+        while not self.order_queue.is_empty():
             order = self.order_queue.dequeue() 
             # skips priority orders in the regular order queue so its not processed twice
             if order.get_id() in self.rush_order_ids:
@@ -106,6 +106,7 @@ class Store:
             order.set_status("PROCESSING")  
             self.processed_orders.push(order)
             return order
+        return None  # No orders to process
 
     def get_order_history(self):
         """Returns a list of all processed orders"""
@@ -155,7 +156,7 @@ class Store:
         node = self.price_bst.floor(price) 
         return node.value[0] if node else None #returns product if found else None
     def find_product_at_or_above_price(self,price):
-        """Returns smalles stored prices greater than or equal to the price"""
+        """Returns smallest stored prices greater than or equal to the price"""
         if self.price_bst is None: # checks and returns None if value is None
                     return None
         node = self.price_bst.ceil(price) 
