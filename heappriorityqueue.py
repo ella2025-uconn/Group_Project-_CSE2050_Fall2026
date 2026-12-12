@@ -24,9 +24,9 @@ class HeapPriorityQueue:
         make sure its in the correct space ; raises a value error otherwise."""
         if priority not in self.valid_priority_values :
             raise ValueError("priority must be 1, 2, or 3")
-        pe = PriorityEntry(item, priority, self._counter)
+        entry = PriorityEntry(item, priority, self._counter)
         self._counter += 1
-        self._heap.append(pe)
+        self._heap.append(entry)
         self._upheap(len(self._heap) - 1)
 
     def _swap(self, i, j):
@@ -71,7 +71,7 @@ class HeapPriorityQueue:
         return entry.item
     def __len__(self):
         """returns length of heap queue"""
-        return len(self.heap)
+        return len(self._heap)
     def is_empty(self):
         """checks if _heap queue is empty"""
-        return len(self.heap) == 0
+        return len(self._heap) == 0
