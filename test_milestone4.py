@@ -72,7 +72,10 @@ class TestQuickSort(unittest.TestCase):
         products = [p5, p4, p3, p2, p1]
         quick_sort(products)
         expected = ["P100", "P100", "P200", "P300", "P300"]
-        self.assertEqual([p.get_id() for p in products], expected)
+        i = -1
+        for p in products:
+            i += 1
+            self.assertEqual(p.get_id(),expected[i])
 
     def test_sorts_in_place_and_returns_none(self):
         p1 = Product("P100", "c", 10.55)
