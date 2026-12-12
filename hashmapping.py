@@ -1,8 +1,14 @@
 from entry import Entry
 
 class HashMapping:
+    """Stores a Hash table that maps keys to values using buckets and chaining.
+    Each key is hashed to a bucket index, and keys that collide are stored
+    together in that bucket's chain of Entry objects. When the number of
+    entries exceeds a load factor of .75 for the number of buckets, the table is rehashed
+    into a larger set of buckets.
+    """
     def __init__(self, size = 2):
-        """ Initializes a Hashmap bucket tabek table"""
+        """ Initializes a Hashmap bucket table"""
         self.size = size       
         self._len = 0                 
         self.list = [[] for i in range(self.size)]   
