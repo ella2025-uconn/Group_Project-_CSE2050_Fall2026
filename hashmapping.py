@@ -1,7 +1,7 @@
 from entry import Entry
 
 class HashMapping:
-    """Stores a Hash table that maps keys to values using buckets and chaining.
+    """Stores a Hash table that maps entries(key-value pairs)using buckets and chaining.
     Each key is hashed to a bucket index, and keys that collide are stored
     together in that bucket's chain of Entry objects. When the number of
     entries exceeds a load factor of .75 for the number of buckets, the table is rehashed
