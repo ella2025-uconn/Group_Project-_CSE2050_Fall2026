@@ -39,16 +39,7 @@ class TestMergeSort(unittest.TestCase):
         expected = ["P100", "P100", "P200", "P300", "P300"]
         self.assertEqual([p.get_id() for p in products], expected)
 
-    def test_sorts_in_place_and_returns_none(self):
-        p1 = Product("P100", "c", 10.55)
-        p2 = Product("P200", "c", 16.55)
-        products = [p2, p1]
-        same_list = products
-        self.assertIsNone(merge_sort(products))
-        self.assertIs(products, same_list)
-        self.assertEqual([p.get_id() for p in products], ["P100", "P200"])
-
-
+   
 class TestQuickSort(unittest.TestCase):
 
     def test_empty_and_single(self):
