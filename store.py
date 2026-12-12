@@ -3,9 +3,9 @@ from stack import Stack
 from order_queue import OrderQueue
 from customer import Customer
 from product import Product
-from hashmapping import HashMapping
-from bstnode import BSTNode
-from heappriorityqueue import HeapPriorityQueue
+from hash_mapping import HashMapping
+from bst import BSTNode
+from priority_queue import HeapPriorityQueue
 import algorithms
 
 
@@ -25,7 +25,8 @@ class Store:
         self.coin_cache = {} # Initializes a coin change history for calculate change
         self.inventory = HashMapping() # Initializes an empty Hashmap to store products and their ids
         self.price_bst = BSTNode() # Initializes a Binary Search Tree to store prices and items priced at those keys
-        self.priority_queue = HeapPriorityQueue() # Initalizes a 
+        self.priority_queue = HeapPriorityQueue() # Initalizes a Priority Queue 
+        self.rush_order_ids = []
 
     def add_product(self, product):
         """Add products to the store's product lists"""
@@ -35,6 +36,9 @@ class Store:
 
         self.products.append(product)
         self.inventory.put(product.get_id(), product) # adds product to inventory(Hash Map)
+        if self.price_bst is None : # for first price adds a new BST Node
+            self.price_bst = BSTNode(product.get_price(), product)
+        self.price_bst.put(product.get_price(), product) #adds price to BST and any products attached to it
         return True
 
     
@@ -96,6 +100,9 @@ class Store:
             return None  # No orders to process
         else:
             order = self.order_queue.dequeue() 
+            # skips priority orders in the regular order queue so its not processed twice
+            if order.get_id() in self.rush_order_ids:
+                continue 
             order.set_status("PROCESSING")  
             self.processed_orders.push(order)
             return order
@@ -141,7 +148,41 @@ class Store:
     def quick_select_product(self, k):
         """"Uses the quick select algorithm to look for and return the kth smallest value """
         return algorithms.quick_select(self.products, k)
-    
+    def find_product_at_or_below_price(self,price):
+        """Returns greatest stored prices less than or equal to the price"""
+        if self.price_bst is None: # checks and returns None if value is None
+            return None
+        node = self.price_bst.floor(price) 
+        return node.value[0] if node else None #returns product if found else None
+    def find_product_at_or_above_price(self,price):
+        """Returns smalles stored prices greater than or equal to the price"""
+        if self.price_bst is None: # checks and returns None if value is None
+                    return None
+        node = self.price_bst.ceil(price) 
+        return node.value[0] if node else None #returns product if found else None
+    def add_priority_order(self, order_id, priority):
+        """ Uses the order_id to find and push the order out based on its priority
+        ;returns True if order and priority valid else False"""
+        order = self.find_order(order_id)
+        if order is None or order_id in self.rush_order_ids: return False
+        try:
+            self.priority_queue.insert(order, priority)
+        except ValueError:
+            return False
+        self.rush_order_ids.add(order_id)
+        return True
+
+    def process_priority_order(self):
+        """Removes and Processes highest priority orders , if mutiple orders with most priority processes in order"""
+        if self.priority_queue.is_empty(): return None
+        order = self.priority_queue.remove_min()
+        #Everything further than this point functions like orignal process_next_order function
+        order.set_status("PROCESSING")
+        self.processed_orders.push(order)
+        return order
+        
+
+
 
 
 if __name__ == "__main__":
