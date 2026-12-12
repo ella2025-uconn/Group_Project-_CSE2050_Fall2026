@@ -5,6 +5,7 @@ from store import Store
 from bst import BSTNode
 from priority_queue import HeapPriorityQueue
 
+
 def make_product(product_id, price):
     """Creates a brand new Product with the given id and price."""
     return Product(product_id, "Product " + product_id, price)
@@ -21,6 +22,26 @@ def build_tree(keys):
             root = root.put(key, [product])
     return root
 
+
+def keys_in_order(node):
+    """Returns the keys of a BST in sorted order."""
+    if node is None:
+        return []
+    return keys_in_order(node.left) + [node.key] + keys_in_order(node.right)
+
+
+def make_store_with_orders(count):
+    """Creates a brand new Store with `count` customers who each check out one order."""
+    store = Store()
+    orders = []
+    for n in range(1, count + 1):
+        customer = Customer("C" + str(n), "Customer " + str(n))
+        product = make_product("P" + str(n), 10.0 * n)
+        store.add_customer(customer)
+        store.add_product(product)
+        customer.get_cart().add_product(product)
+        orders.append(store.checkout(customer.get_id()))
+    return store, orders
 
 
 class TestBST(unittest.TestCase):
@@ -273,4 +294,3 @@ class TestStoreIntegration(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
-
