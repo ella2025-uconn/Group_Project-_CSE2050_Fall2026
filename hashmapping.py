@@ -58,7 +58,7 @@ class HashMapping:
         
 
 
-    def _rehash(self):
+    def rehash(self):
         """Rehashes every item from a hash table with number of buckets to one with new_buckets"""
         new_buckets = self.size
         new_li= [[] for _ in range(new_buckets)]
