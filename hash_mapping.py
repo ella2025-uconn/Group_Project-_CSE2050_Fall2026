@@ -33,7 +33,7 @@ class HashMapping:
 
         if self._len/self.size >= .75:
             self.size *= 2
-            self._rehash()
+            self.rehash()
 
 
     def __contains__(self, key):
