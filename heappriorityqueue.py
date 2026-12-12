@@ -1,6 +1,7 @@
 class PriorityEntry :
+    """ Stores an Entry item and its priority. Stores equal priority in insertion order. """
     def __init__(self,item, priority, sequence = 0):
-        """Creates a entry with item and it priority. Stores the sequence the items are added in """
+        """Creates an entry with item and it priority. Stores the sequence the items are added in """
         self.priority = priority
         self.item = item
         self.sequence = sequence
@@ -13,6 +14,10 @@ class PriorityEntry :
     
 
 class HeapPriorityQueue:
+    """Heap priority queue stored as a complete binary tree list;
+    Priorities are 1(highest), 2, 3(lowest) highest priorities are removed 
+     first,  insert() uses _upheap and remove_min() uses
+    _downheap to keep the heap order."""
     # tuple of valid priority queues 
     valid_priority_values = (1,2,3)
     def __init__(self):
@@ -20,8 +25,8 @@ class HeapPriorityQueue:
         self._heap = []
         self._counter = 0
     def insert(self, item, priority):
-        """ Checks if item priority is valid , add new entry to heap and makes upheaps to 
-        make sure its in the correct space ; raises a value error otherwise."""
+        """ Checks if item priority is valid , add new entry to heap and _upheaps to 
+        ensure correct heap order ; raises a value error otherwise."""
         if priority not in self.valid_priority_values :
             raise ValueError("priority must be 1, 2, or 3")
         entry = PriorityEntry(item, priority, self._counter)
@@ -30,7 +35,7 @@ class HeapPriorityQueue:
         self._upheap(len(self._heap) - 1)
 
     def _swap(self, i, j):
-            """Swap two entries in the heap list."""
+            """Swaps two entries in the heap list."""
             self._heap[i], self._heap[j] = self._heap[j], self._heap[i]
 
     def _upheap(self, i):
