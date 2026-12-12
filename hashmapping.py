@@ -1,3 +1,5 @@
+from entry import Entry
+
 class HashMapping:
     def __init__(self, size = 2):
         """ Initializes a Hashmap bucket tabek table"""
