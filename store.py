@@ -194,25 +194,25 @@ if __name__ == "__main__":
     print(store.find_product_at_or_below_price(60).get_id()) # Output: "P100"
     print(store.find_product_at_or_above_price(60).get_id()) # Output: "P300"
     pq = HeapPriorityQueue()
-pq.insert("Order A - Standard", 3) # 3 = Standard (lowest)
-pq.insert("Order B - Overnight", 1) # 1 = Overnight (highest)
-pq.insert("Order C - Expedited", 2) # 2 = Expedited
-pq.insert("Order D - Overnight", 1) # 1 = Overnight (highest)
-print(pq.find_min()) # Output: Order B - Overnight
-print(pq.remove_min()) # Output: Order B - Overnight
-print(pq.remove_min()) # Output: Order D - Overnight
-print(pq.remove_min()) # Output: Order C - Expedited
-print(pq.remove_min()) # Output: Order A - Standard
-order1 = store.checkout("C100")
-order2 = store.checkout("C200")
-order3 = store.checkout("C300")
-order4 = store.checkout("C400")
-store.add_priority_order(order1.get_id(), 3) # Standard
-store.add_priority_order(order2.get_id(), 1) # Overnight
-store.add_priority_order(order3.get_id(), 2) # Expedited
-store.add_priority_order(order4.get_id(), 1) # Overnight
-print(store.process_priority_order().get_id()) # Output: order2
-print(store.process_priority_order().get_id()) # Output: order4
-print(store.process_priority_order().get_id()) # Output: order3
-print(store.process_priority_order().get_id()) # Output: order1
+    pq.insert("Order A - Standard", 3) # 3 = Standard (lowest)
+    pq.insert("Order B - Overnight", 1) # 1 = Overnight (highest)
+    pq.insert("Order C - Expedited", 2) # 2 = Expedited
+    pq.insert("Order D - Overnight", 1) # 1 = Overnight (highest)
+    print(pq.find_min()) # Output: Order B - Overnight
+    print(pq.remove_min()) # Output: Order B - Overnight
+    print(pq.remove_min()) # Output: Order D - Overnight
+    print(pq.remove_min()) # Output: Order C - Expedited
+    print(pq.remove_min()) # Output: Order A - Standard
+    order1 = store.checkout("C100")
+    order2 = store.checkout("C200")
+    order3 = store.checkout("C300")
+    order4 = store.checkout("C400")
+    store.add_priority_order(order1.get_id(), 3) # Standard
+    store.add_priority_order(order2.get_id(), 1) # Overnight
+    store.add_priority_order(order3.get_id(), 2) # Expedited
+    store.add_priority_order(order4.get_id(), 1) # Overnight
+    print(store.process_priority_order().get_id()) # Output: order2
+    print(store.process_priority_order().get_id()) # Output: order4
+    print(store.process_priority_order().get_id()) # Output: order3
+    print(store.process_priority_order().get_id()) # Output: order1
 
