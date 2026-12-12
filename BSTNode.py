@@ -1,16 +1,16 @@
 class BSTNode:
 
     def __init__(self,key, value):
-        "Intializes the Constructor for Binary Search Tree"
+        "Intializes the Constructor for Binary Search Tree with a key and empty left and right hand side , and empty list for the values "
         self.key = key
-        self.value = value
+        self.value = list(value)
         self.left = None   
         self.right = None  
         self.weight = 1   
     
 
     def get(self, key):
-        """ """
+        """Searches for the left and right handside for the key and if not found , returns a Key Error """
         self = self
         if self.key == key:
             return self
@@ -25,113 +25,116 @@ class BSTNode:
 
         raise KeyError("Key not found.")
             
-def put(self, key, value, parent=None):
-    """ """
-    if self.key == key:
-        self.value = value
+    def put(self, key, value, parent=None):
+        """Add value under key (appending for an existing price); rotate if one side is >= 4x heavier."""
+        if self.key == key:
+            if isinstance(value, list):
+                self.value.extend(value)
+            else:
+                self.value.append(value)
+            return self
 
-    elif self.key > key:  # searches the lefthand side
-        if self.left:
-            self.left.put(key, value, parent=self)
+        old_weight = self.weight
+        if key < self.key:
+            if self.left:
+                self.left.put(key, value, self)
+            else:
+                self.left = BSTNode(key, value)
         else:
-            self.left = BSTNode(key, value)
+            if self.right:
+                self.right.put(key, value, self)
+            else:
+                self.right = BSTNode(key, value)
 
-    elif self.key < key: # searches the righthand side of the binary tree
-        if self.right:
-            self.right.put(key, value, parent=self)
-        else:
-            self.right = BSTNode(key, value)
+        left_w, right_w = self._update_weight()
+        if self.weight == old_weight:      # no new node was added below
+            return self
 
-    left_w, right_w = self._update_weight()
-
-    if (max(left_w, right_w) + 1) / (min(left_w, right_w) + 1) >= 4:
-        if left_w > right_w:
-            return self.rotate_right(parent)
-        else:
+        if (max(left_w, right_w) + 1) / (min(left_w, right_w) + 1) >= 4:
+            if left_w > right_w:
+                return self.rotate_right(parent)
             return self.rotate_left(parent)
+        return self
 
-    return self
+    def _update_weight(self):
+        """ Helper method to updates the weight of the tree"""
+        left_w = self.left.weight if self.left else 0
+        right_w = self.right.weight if self.right else 0
+        self.weight = left_w + right_w + 1
+        return left_w, right_w
 
-def _update_weight(self):
-    """ """
-    left_w = self.left.weight if self.left else 0
-    right_w = self.right.weight if self.right else 0
-    self.weight = left_w + right_w + 1
-    return left_w, right_w
-
-def floor(self,key):
-    """Return the node with the greatest key >= key, or None."""
-    if self.key == key: return self
-    if self.key > key:
-        return self.left.floor(key) if self.left else None
-    if self.key < key:
-        if self.right:
-            temp_self = self.right.floor(key)
-            return temp_self if temp_self else self
-    else: return self
-def ceil(self, key):
-        """Return the node with the smallest key >= key, or None."""
+    def floor(self, key):
+        """Return the node with the greatest key <= key, or None."""
         if self.key == key:
             return self
-        if self.key < key:
-            return self.right.ceil(key) if self.right else None
-        better = self.left.ceil(key) if self.left else None
+        if self.key > key:
+            return self.left.floor(key) if self.left else None
+        better = self.right.floor(key) if self.right else None
         return better if better else self
+    def ceil(self, key):
+            """Return the node with the smallest key >= key, or None."""
+            if self.key == key:
+                return self
+            if self.key < key:
+                return self.right.ceil(key) if self.right else None
+            better = self.left.ceil(key) if self.left else None
+            return better if better else self
 
-def remove(self,key):
-    if key < self.key:
-        if self.left is None:
-            raise KeyError(key)
-        self.left = self.left.remove(key)
-    elif key > self.key:
-        if self.right is None:
-            raise KeyError(key)
-        self.right = self.right.remove(key)
-    else:
-        if self.left is None:
-            return self.right
-        if self.right is None:
-            return self.left
-        temp = self.right
-        while temp.left is not None:
-            temp = temp.left
-        self.key, self.value = temp.key, temp.value
-        self.right = self.right.remove(temp.key)
-    self._update_weight()
-    return self
-
-def rotate_left(self,parent):
-    """rotates the binary search tree"""
-    old, new = self, self.right
-    old.right = new.left
-    new.left = old
-
-    old._update_weight()
-    new._update_weight()
-
-    if parent:
-        left_child = self.key < parent.key
-        if left_child:
-            parent.left = new
+    def remove(self,key):
+        """Remove key; return the updated subtree root (None if empty). No rotations."""
+        if key < self.key:
+            if self.left is None:
+                raise KeyError(key)
+            self.left = self.left.remove(key)
+        elif key > self.key:
+            if self.right is None:
+                raise KeyError(key)
+            self.right = self.right.remove(key)
         else:
-            parent.right = new
+            if self.left is None:
+                return self.right
+            if self.right is None:
+                return self.left
+            temp = self.right
+            while temp.left is not None:
+                temp = temp.left
+            self.key, self.value = temp.key, temp.value
+            self.right = self.right.remove(temp.key)
+        self._update_weight()
+        return self
 
-    return new
-    
+    def rotate_left(self,parent):
+        """rotates the binary search tree"""
+        old, new = self, self.right
+        old.right = new.left
+        new.left = old
 
-def rotate_right(self,parent):
-    old, new = self, self.left
-    old.left = new.right
-    new.right = old
+        old._update_weight()
+        new._update_weight()
 
-    old.update_weight()
-    new.update_weight()
+        if parent:
+            left_child = self.key < parent.key
+            if left_child:
+                parent.left = new
+            else:
+                parent.right = new
 
-    if parent:
-        left_child = self.key < parent.key
-        if left_child:
-            parent.left = new
-        else:
-            parent.right = new
+        return new
+        
 
-    return new
+    def rotate_right(self,parent):
+        old, new = self, self.left
+        old.left = new.right
+        new.right = old
+
+        old._update_weight()
+        new._update_weight()
+
+        if parent:
+            left_child = self.key < parent.key
+            if left_child:
+                parent.left = new
+            else:
+                parent.right = new
+
+        return new
