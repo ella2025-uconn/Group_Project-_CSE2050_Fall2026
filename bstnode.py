@@ -1,4 +1,11 @@
 class BSTNode:
+    """ Stores each Binary Search Tree item as a node. Each node holds a key(price)
+      and its values(products at this price) are added with smaller prices stored in the left
+        children  and larger prices stored in the right childrdren 
+        The get and put functions find and add products to different prices.
+        floor, ceil functions find the next largest or smallest key .
+        remove functions removes key(price) and leaves rotation untouched
+      The left and right rotation functions help rebalance the tree"""
 
     def __init__(self,key, value):
         "Intializes the Constructor for Binary Search Tree with a key and empty left and right hand side , and empty list for the values "
@@ -104,14 +111,14 @@ class BSTNode:
         return self
 
     def rotate_left(self,parent):
-        """rotates the binary search tree"""
+        """rotates keys to the left of binary search tree to balance overload right"""
         old, new = self, self.right
         old.right = new.left
         new.left = old
 
         old._update_weight()
         new._update_weight()
-
+        
         if parent:
             left_child = self.key < parent.key
             if left_child:
@@ -123,6 +130,7 @@ class BSTNode:
         
 
     def rotate_right(self,parent):
+        """rotates keys to the right of binary search tree to balance overload left"""
         old, new = self, self.left
         old.left = new.right
         new.right = old
